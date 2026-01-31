@@ -1,26 +1,113 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --midnight: #0F172A;
+  --royal-gold: #FFD700;
+  --sandstone: #F5DEB3;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--midnight);
+  color: var(--sandstone);
+  font-family: var(--font-montserrat), sans-serif;
+  overflow-x: hidden;
+}
+
+/* Headings use the decorative font */
+h1,
+h2,
+h3,
+.font-heading {
+  font-family: var(--font-cinzel), serif;
+}
+
+/* --- ARCH CARD STYLING --- */
+.arch-card {
+  position: relative;
+  /* The "Palace Window" Shape */
+  border-radius: 150px 150px 20px 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.5);
+}
+
+.arch-card:hover {
+  transform: translateY(-15px);
+  border-color: var(--royal-gold);
+  box-shadow: 0 30px 60px -15px rgba(255, 215, 0, 0.4);
+}
+
+.arch-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(80%) brightness(0.8);
+  transition: all 0.8s ease;
+}
+
+.arch-card:hover .arch-image {
+  filter: grayscale(0%) brightness(1.1);
+  transform: scale(1.1);
+}
+
+/* Glass Overlay for Text */
+.glass-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 2.5rem 2rem;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0));
+  backdrop-filter: blur(8px);
+  transform: translateY(100%);
+  /* Hidden initially */
+  opacity: 0;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.arch-card:hover .glass-overlay {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* --- MANDALA BACKGROUND --- */
+.mandala-bg {
+  position: absolute;
+  width: 1200px;
+  height: 1200px;
+  background-image: url("https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Mandala_61.svg/1024px-Mandala_61.svg.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.03;
+  animation: spin 180s linear infinite;
+  z-index: 0;
+  pointer-events: none;
+  filter: invert(1);
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Custom Gold Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--midnight);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--royal-gold);
+  border-radius: 10px;
 }
